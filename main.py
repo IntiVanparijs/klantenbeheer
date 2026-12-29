@@ -6,15 +6,15 @@ Created on Mon Dec 28 15:09:55 2026
 """
 
 from data_layer.database import maak_tabellen
-from data_layer.klant_repository import zoek_klant, wijzig_email
+from data_layer.project_repository import voeg_project_toe, geef_projecten, wijzig_status
 
 
 def main():
     maak_tabellen()
-    print(zoek_klant(1))
-    wijzig_email(1, "nieuw@bakkerijtest.be")
-    print(zoek_klant(1))
-    print(zoek_klant(99))
+    voeg_project_toe(1, "Nieuwe website", "bezig")
+    print(geef_projecten())
+    wijzig_status(1, "klaar")
+    print(geef_projecten())
 
 
 if __name__ == "__main__":
