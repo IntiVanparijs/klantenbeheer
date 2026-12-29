@@ -6,16 +6,15 @@ Created on Mon Dec 28 15:09:55 2026
 """
 
 from data_layer.database import maak_tabellen
-from data_layer.klant_repository import voeg_klant_toe, geef_klanten
+from data_layer.klant_repository import zoek_klant, wijzig_email
 
 
 def main():
     maak_tabellen()
-    voeg_klant_toe("Bakkerij Test", "info@bakkerijtest.be")
-    voeg_klant_toe("Kapsalon Voorbeeld", "info@kapsalonvoorbeeld.be")
-
-    for klant in geef_klanten():
-        print(klant)
+    print(zoek_klant(1))
+    wijzig_email(1, "nieuw@bakkerijtest.be")
+    print(zoek_klant(1))
+    print(zoek_klant(99))
 
 
 if __name__ == "__main__":
