@@ -7,6 +7,8 @@ Created on Wed Dec 30 14:43:56 2026
 
 from data_layer.klant_repository import voeg_klant_toe, geef_klanten, zoek_klant, wijzig_email
 from data_layer.project_repository import voeg_project_toe, geef_projecten, wijzig_status
+from service_layer.rapport import maak_rapport
+
 
 def vraag_getal(vraag):
     while True:
@@ -62,6 +64,11 @@ def status_aanpassen():
     print("Status gewijzigd.")
 
 
+def rapport_maken():
+    maak_rapport()
+    print("Rapport gemaakt.")
+
+
 def toon_menu():
     print()
     print("1. Klanten tonen")
@@ -70,6 +77,7 @@ def toon_menu():
     print("4. Projecten tonen")
     print("5. Project toevoegen")
     print("6. Status van project wijzigen")
+    print("7. Rapport maken (csv)")
     print("0. Stoppen")
 
 
@@ -90,6 +98,8 @@ def start():
             nieuw_project()
         elif keuze == "6":
             status_aanpassen()
+        elif keuze == "7":
+            rapport_maken()
         elif keuze == "0":
             print("Tot ziens!")
             break
